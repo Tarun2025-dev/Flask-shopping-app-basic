@@ -8,7 +8,7 @@ from flask_dance.contrib.google import make_google_blueprint, google
 import requests 
 import google.generativeai as genai
 
-genai.configure(api_key="YOUR_GEMINI_KEY")
+genai.configure(api_key=os.environ.get("YOUR_GEMINI_KEY"))
 #print(genai.list_models())
 for model in genai.list_models():
     print(model.name)
@@ -65,8 +65,8 @@ with app.app_context():
 
 # Register OAuth blueprint
 google_bp = make_google_blueprint(
-    client_id="YOUR_CLIENT_ID",
-    client_secret="YOUR-CLIENT_SECRET",
+    client_id=os.environ.get("YOUR_CLIENT_ID"),
+    client_secret=os.environ("YOUR-CLIENT_SECRET"),
      scope=["openid", "https://www.googleapis.com/auth/userinfo.email", "https://www.googleapis.com/auth/userinfo.profile"],
     redirect_to="oauth_callback"
 )
