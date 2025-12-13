@@ -66,7 +66,7 @@ with app.app_context():
 # Register OAuth blueprint
 google_bp = make_google_blueprint(
     client_id=os.environ.get("YOUR_CLIENT_ID"),
-    client_secret=os.environ("YOUR-CLIENT_SECRET"),
+    client_secret=os.environ.get("YOUR-CLIENT_SECRET"),
      scope=["openid", "https://www.googleapis.com/auth/userinfo.email", "https://www.googleapis.com/auth/userinfo.profile"],
     redirect_to="oauth_callback"
 )
